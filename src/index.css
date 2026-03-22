@@ -1,0 +1,218 @@
+:root {
+  /* Warm neutral palette with gold/earth-tone accents */
+  --bg-primary: #FAF9F6;
+  --bg-secondary: #F0EBE1;
+  --text-primary: #2C2A29;
+  --text-secondary: #5A5653;
+  --accent-gold: #C69C6D;
+  --accent-earth: #8B5A2B;
+  --border-color: #E2DCD0;
+  --card-bg: #FFFFFF;
+  --bottom-nav-bg: #FFFFFF;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #121212;
+    --bg-secondary: #1E1E1E;
+    --text-primary: #F0EBE1;
+    --text-secondary: #A09C96;
+    --accent-gold: #D4AF37;
+    --accent-earth: #A67B5B;
+    --border-color: #333333;
+    --card-bg: #1A1A1A;
+    --bottom-nav-bg: #1A1A1A;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* App Shell Layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 480px; /* Mobile width constraint on desktop */
+  margin: 0 auto;
+  background-color: var(--bg-primary);
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 70px; /* Space for bottom nav */
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 65px;
+  background-color: var(--bottom-nav-bg);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-top: 1px solid var(--border-color);
+  z-index: 10;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  gap: 4px;
+  padding: 8px;
+  transition: color 0.2s;
+}
+
+.nav-item.active {
+  color: var(--accent-gold);
+}
+
+.page-padding {
+  padding: 20px;
+}
+
+/* UI Components */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.btn-primary {
+  background-color: var(--accent-earth);
+  color: #fff;
+}
+.btn-primary:active {
+  background-color: var(--accent-gold);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border: 1px solid var(--accent-earth);
+  color: var(--accent-earth);
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.input-field {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input-field:focus {
+  border-color: var(--accent-gold);
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+/* Softer shadow for dark mode */
+@media (prefers-color-scheme: light) {
+  .card {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .card {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+}
+.card:active {
+  transform: scale(0.98);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--accent-gold);
+  flex: 1;
+  text-align: center;
+}
+
+.back-btn {
+  color: var(--text-primary);
+  padding: 8px;
+  margin-left: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-right {
+  width: 40px; 
+}
+
